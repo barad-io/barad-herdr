@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Herdr
+        run: |
+          curl -fsSL -o /tmp/herdr https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64
+          chmod +x /tmp/herdr
+          /tmp/herdr --version
+      - name: Validate plugin manifest with Herdr
+        run: |
+          set -euo pipefail
+          /tmp/herdr server >/tmp/herdr.log 2>&1 &
+          SPID=$!
+          trap 'kill $SPID 2>/dev/null || true; /tmp/herdr server stop 2>/dev/null || true' EXIT
+          sleep 1
+          /tmp/herdr plugin link "$PWD"
+          LIST_OUT=$(/tmp/herdr plugin list --plugin barad.cloud --json)
+          echo "$LIST_OUT"
+          echo "$LIST_OUT" | jq -e '.result.plugins[0].plugin_id == "barad.cloud" and ((.result.plugins[0].warnings // []) | length) == 0'
+          ACT_OUT=$(/tmp/herdr plugin action list --plugin barad.cloud)
+          echo "$ACT_OUT"
+          for act in palette new shell login open-link; do
+            echo "$ACT_OUT" | jq -e --arg a "$act" '.result.actions | any(.action_id == $a and .plugin_id == "barad.cloud")' >/dev/null
+          done
+          /tmp/herdr plugin unlink barad.cloud

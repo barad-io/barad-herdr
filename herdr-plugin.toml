@@ -1,0 +1,58 @@
+id = "barad.cloud"
+name = "Barad"
+version = "0.1.0"
+min_herdr_version = "0.9.2"
+description = "Persistent cloud Linux VMs (4 vCPU, 8 GiB RAM, 160 GiB disk) for Claude Code, Codex, Antigravity, Grok, GitHub Copilot, OpenCode, and Muse Code."
+platforms = ["linux", "macos", "windows"]
+
+[[panes]]
+id = "palette"
+title = "Barad Sessions & Actions"
+placement = "popup"
+width = "76%"
+height = 20
+command = ["barad", "herdr", "palette"]
+
+[[panes]]
+id = "new"
+title = "New Barad Session"
+placement = "popup"
+width = "64%"
+height = 16
+command = ["barad", "herdr", "new"]
+
+[[actions]]
+id = "palette"
+title = "Barad: Sessions & Actions"
+contexts = ["workspace", "pane"]
+command = ["barad", "herdr", "open-popup", "palette"]
+
+[[actions]]
+id = "new"
+title = "Barad: New Session"
+contexts = ["workspace", "pane"]
+command = ["barad", "herdr", "open-popup", "new"]
+
+[[actions]]
+id = "shell"
+title = "Barad: Open VM Shell (split)"
+contexts = ["pane"]
+command = ["barad", "herdr", "shell"]
+
+[[actions]]
+id = "login"
+title = "Barad: Sign in to Harness CLI"
+contexts = ["pane"]
+command = ["barad", "herdr", "login"]
+
+[[actions]]
+id = "open-link"
+title = "Open Barad session in Herdr"
+contexts = ["pane"]
+command = ["barad", "herdr", "open"]
+
+[[link_handlers]]
+id = "barad-session-url"
+title = "Open Barad session in Herdr"
+pattern = "^https://app\\.barad\\.io/sessions/[A-Za-z0-9_-]+"
+action = "open-link"
