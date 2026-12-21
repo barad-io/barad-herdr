@@ -7,7 +7,7 @@ Official [Herdr](https://herdr.dev) plugin for [Barad](https://barad.io) — per
 - **Projects as workspaces, sessions as tabs** — opening a Barad session groups it under its Barad project workspace and focuses the existing tab without duplicates.
 - **Floating popup palette** — fuzzy-filter active sessions, spin up new cloud VMs in 2 steps (`Project → Harness`), or run contextual actions on the active session (VM Shell split, Harness Sign-in, Rename, Move project, Share transcript link, Archive).
 - **Live sidebar status & restart restore** — `barad` natively reports `working`, `idle`, and `blocked` (auth required) states and a restart resume command (`barad --single <id>`) to Herdr via `herdr pane report-agent`, so tabs restore cleanly across Herdr restarts.
-- **Click Barad links to jump straight in** — Ctrl+clicking any `https://app.barad.io/sessions/...` link in any Herdr pane focuses or opens that session in Herdr.
+- **Click Barad links to jump straight in** — Ctrl+clicking any `https://app.barad.io/?session=...` link in any Herdr pane focuses or opens that session in Herdr.
 - **Zero extra runtime dependencies** — uses the `barad` binary directly (no Node, Python, or Lua required).
 
 ## Prerequisites
@@ -58,7 +58,7 @@ description = "Barad VM shell split"
 | `barad.cloud.new` | Direct 2-step New Session popup (`Project → Harness`) |
 | `barad.cloud.shell` | Split a VM shell (`barad shell <id>`) beside the active Barad pane |
 | `barad.cloud.login` | Split a harness sign-in pane (`barad login-agent <id>`) for the active session |
-| `barad.cloud.open-link` | Open or focus a Barad session from an `app.barad.io/sessions/…` URL (wired to Ctrl+click) |
+| `barad.cloud.open-link` | Open or focus a Barad session from an `app.barad.io/?session=…` URL (wired to Ctrl+click) |
 
 ## License
 

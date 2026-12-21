@@ -54,5 +54,5 @@ command = ["barad", "herdr", "open"]
 [[link_handlers]]
 id = "barad-session-url"
 title = "Open Barad session in Herdr"
-pattern = "^https://app\\.barad\\.io/sessions/[A-Za-z0-9_-]+"
+pattern = "^https://app\\.barad\\.io/\\?.*\\bsession=[A-Za-z0-9_-]+"
 action = "open-link"
