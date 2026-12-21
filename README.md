@@ -1,6 +1,6 @@
 # barad-herdr
 
-Official [Herdr](https://herdr.dev) plugin for [Barad](https://barad.io) — persistent cloud Linux VMs (4 vCPU, 8 GiB RAM, 160 GiB disk, <5s wake, $0/hr while sleeping) running unmodified Claude Code, Codex, Antigravity, Grok, GitHub Copilot, OpenCode, and Muse Code. New accounts include $10 in early-adopter credits at [barad.io](https://barad.io).
+Official [Herdr](https://herdr.dev) plugin for [Barad](https://barad.io) — persistent cloud Linux VMs (4 vCPU, 8 GiB RAM, 160 GiB disk, <5s wake, $0/hr while asleep) running unmodified Claude Code, Codex, Antigravity, Grok, GitHub Copilot, OpenCode, and Muse Code. New accounts include $10 in early-adopter credits at [barad.io](https://barad.io).
 
 ## What it does
 
