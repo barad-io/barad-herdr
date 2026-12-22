@@ -15,7 +15,7 @@ Official [Herdr](https://herdr.dev) plugin for [Barad](https://barad.io) — per
 
 ## Prerequisites
 
-1. **Herdr** `>= 0.9.5` ([herdr.dev](https://herdr.dev))
+1. **Herdr** `>= 0.9.2` (`0.9.5+` recommended, [herdr.dev](https://herdr.dev))
 2. **`barad` CLI** `>= 0.8.45`:
    ```sh
    curl -fsSL https://github.com/barad-io/barad/releases/latest/download/install.sh | sh
@@ -64,4 +64,4 @@ description = "Barad VM shell split"
 
 ## License
 
-MIT
+[MIT](LICENSE)
