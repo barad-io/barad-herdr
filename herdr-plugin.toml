@@ -21,6 +21,12 @@ width = "64%"
 height = 16
 command = ["barad", "herdr", "new"]
 
+[[panes]]
+id = "shell"
+title = "Barad VM Shell"
+placement = "split"
+command = ["barad", "herdr", "run-shell"]
+
 [[actions]]
 id = "palette"
 title = "Barad: Sessions & Actions"
